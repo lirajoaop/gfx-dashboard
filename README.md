@@ -166,9 +166,6 @@ frontend/src/
 ## Decisões técnicas
 
 - **`Decimal` para valores monetários.** Ponto flutuante binário não representa decimais exatamente (`0.1 + 0.2 === 0.30000000000000004`), o que acumula divergência de centavos. As colunas usam `DECIMAL(10,2)` e a aritmética é feita com `Prisma.Decimal`; a conversão para `number` acontece apenas na borda da API.
-- **DTOs separados dos modelos de persistência.** `CreateOrderDto` não expõe `totalValue` nem `status`, o que previne *mass assignment* e mantém o servidor como autoridade sobre esses campos.
-- **Zod como fonte única.** O mesmo schema valida em runtime e, via `z.infer`, gera o tipo TypeScript — sem uma interface duplicada que possa divergir da validação.
-- **Sem camada de repositório.** O Prisma Client já abstrai o acesso a dados; uma camada que apenas repassasse chamadas seria indireção sem ganho neste escopo. Justificaria-se com múltiplas fontes de dados ou com a necessidade de trocar de ORM.
 - **Tratamento de erros centralizado.** Os services lançam `AppError` carregando o status; o middleware traduz para a resposta HTTP. Assim os services permanecem testáveis sem subir um servidor.
 - **Estado de servidor gerenciado manualmente.** React Query traria cache e revalidação prontos e seria a escolha em um app real; neste escopo, o controle explícito de `loading` e `error` é suficiente e mais transparente.
 
@@ -180,4 +177,4 @@ frontend/src/
 
 ## Sobre uso de IA
 
-Usei o Claude Code como apoio durante o desenvolvimento, principalmente para revisar decisões de arquitetura e discutir trade-offs (por exemplo `Decimal` vs `Float` para valores monetários e a decisão de não criar uma camada de repositório). A modelagem, a implementação e as decisões técnicas são minhas.
+Usei o Claude Code como apoio durante o desenvolvimento, principalmente para revisar decisões de arquitetura e discutir trade-offs (por exemplo Decimal vs Float para valores monetários).
