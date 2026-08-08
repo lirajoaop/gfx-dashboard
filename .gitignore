@@ -1,0 +1,12 @@
+# dependencies and build output
+node_modules/
+dist/
+build/
+.env
+*.log
+
+# OS / editor / local tooling config
+.DS_Store
+.vscode/
+.idea/
+.claude/
